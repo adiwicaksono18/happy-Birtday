@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Sayangku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff5f5;
+        overflow-x: hidden;
+      }
+
+      .dancing-script {
+        font-family: "Dancing Script", cursive;
+      }
+
+      .heart {
+        position: fixed;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      .photo-card {
+        transition: all 0.3s ease;
+      }
+
+      .photo-card:hover {
+        transform: scale(1.05) rotate(1deg);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .typewriter h2 {
+        overflow: hidden;
+        border-right: 0.15em solid #f472b6;
+        white-space: nowrap;
+        margin: 0 auto;
+        letter-spacing: 0.15em;
+        animation: typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #f472b6;
+        }
+      }
+
+      #confetti {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+      }
+
+      /* Navigation */
+      .nav-item {
+        position: relative;
+        padding-bottom: 5px;
+      }
+
+      .nav-item:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #f472b6;
+        transition: width 0.3s ease;
+      }
+
+      .nav-item:hover:after {
+        width: 100%;
+      }
+
+      /* Slides */
+      .slide {
+        min-height: 100vh;
+        display: none;
+        padding-top: 80px;
+      }
+
+      .slide.active {
+        display: block;
+        animation: fadeIn 1s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Floating balloons */
+      .balloon {
+        position: absolute;
+        width: 120px;
+        height: 145px;
+        border-radius: 50%;
+        animation: balloonFloat 8s ease-in-out infinite;
+        z-index: -1;
+      }
+
+      .balloon:before {
+        content: "";
+        position: absolute;
+        width: 6px;
+        height: 80px;
+        background: #999;
+        bottom: -70px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      @keyframes balloonFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-50px) rotate(5deg);
+        }
+      }
+
+      /* Polaroid effect */
+      .polaroid {
+        background: white;
+        padding: 15px 15px 60px 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: rotate(-2deg);
+        transition: all 0.3s ease;
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) scale(1.05);
+      }
+
+      .polaroid:after {
+        content: "Tias & Adi";
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-family: "Dancing Script", cursive;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Confetti Canvas -->
+    <canvas id="confetti"></canvas>
+
+    <!-- Birthday Song (auto-play) -->
+    <audio id="birthdaySong" autoplay loop>
+      <source
+        src="https://www.soundjay.com/happy/sounds/happy-birthday-song-01.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- Floating Hearts -->
+    <div id="heartContainer"></div>
+
+    <!-- Floating Balloons -->
+    <div id="balloonContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white bg-opacity-90 shadow-md z-50">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <div class="text-2xl font-bold text-pink-600 dancing-script">
+          Happy Birthday Tias
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a
+            href="#home"
+            class="nav-item text-gray-700 hover:text-pink-600 slide-link"
+            data-target="home"
+            >Home</a
+          >
+          <a
+            href="#memories"
+            class="nav-item text-gray-700 hover:text-pink-600 slide-link"
+            data-target="memories"
+            >Memories</a
+          >
+          <a
+            href="#message"
+            class="nav-item text-gray-700 hover:text-pink-600 slide-link"
+            data-target="message"
+            >Message</a
+          >
+          <a
+            href="#gallery"
+            class="nav-item text-gray-700 hover:text-pink-600 slide-link"
+            data-target="gallery"
+            >Gallery</a
+          >
+          <a
+            href="#surprise"
+            class="nav-item text-gray-700 hover:text-pink-600 slide-link"
+            data-target="surprise"
+            >Surprise!</a
+          >
+        </div>
+        <button id="mobileMenuButton" class="md:hidden text-gray-700">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white py-2 px-4 shadow-lg"
+      >
+        <a
+          href="#home"
+          class="block py-2 text-gray-700 hover:text-pink-600 slide-link"
+          data-target="home"
+          >Home</a
+        >
+        <a
+          href="#memories"
+          class="block py-2 text-gray-700 hover:text-pink-600 slide-link"
+          data-target="memories"
+          >Memories</a
+        >
+        <a
+          href="#message"
+          class="block py-2 text-gray-700 hover:text-pink-600 slide-link"
+          data-target="message"
+          >Message</a
+        >
+        <a
+          href="#gallery"
+          class="block py-2 text-gray-700 hover:text-pink-600 slide-link"
+          data-target="gallery"
+          >Gallery</a
+        >
+        <a
+          href="#surprise"
+          class="block py-2 text-gray-700 hover:text-pink-600 slide-link"
+          data-target="surprise"
+          >Surprise!</a
+        >
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="pt-16">
+      <!-- Home Slide -->
+      <section id="home" class="slide active">
+        <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20">
+          <div class="text-center mb-20">
+            <div class="mb-12 animate__animated animate__fadeIn">
+              <img
+                src="https://storage.googleapis.com/assets-impressive-disk-415201/romantic-birthday-scene-with-pink-balloons.png"
+                alt="Romantic birthday scene with pink balloons, flowers, and gold decorations in the background"
+                class="w-full max-w-3xl mx-auto rounded-xl shadow-lg mb-8"
+              />
+            </div>
+
+            <h1
+              class="text-4xl md:text-6xl font-bold mb-6 text-pink-600 dancing-script animate__animated animate__fadeInUp"
+            >
+              Happy Birthday <span class="text-red-500">Tias</span>!
+            </h1>
+
+            <div
+              class="typewriter mb-10 animate__animated animate__fadeIn animate__delay-1s"
+            >
+              <h2 class="inline-block text-xl md:text-2xl text-gray-700">
+                To the most beautiful woman in my life...
+              </h2>
+            </div>
+
+            <button
+              id="loveButton"
+              class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transform transition hover:scale-105"
+            >
+              Click for Love ❤️
+            </button>
+            <div
+              id="heartContainer"
+              class="fixed top-0 left-0 w-full h-full pointer-events-none"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memories Slide -->
+      <section id="memories" class="slide">
+        <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20">
+          <h2
+            class="text-3xl font-bold text-center mb-12 text-pink-600 dancing-script animate__animated animate__fadeInDown"
+          >
+            Kenangan Indah Kita
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInLeft"
+            >
+              <div class="polaroid">
+                <img
+                  src="1.jpg"
+                  alt="Couple holding hands while walking on a beach at sunset, waves gently touching their feet"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"Telomoyo"</p>
+            </div>
+
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInUp"
+            >
+              <div class="polaroid">
+                <img
+                  src="2.jpg"
+                  alt="Romantic dinner date at a rooftop restaurant with city lights in the background"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"Dp Mall"</p>
+            </div>
+
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInRight"
+            >
+              <div class="polaroid">
+                <img
+                  src="3.jpg"
+                  alt="Happy couple laughing together in an amusement park with roller coasters in the background"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"Pasar Malam"</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInLeft animate__delay-1s"
+            >
+              <div class="polaroid">
+                <img
+                  src="14.jpg"
+                  alt="Couple hugging at mountain viewpoint with breathtaking landscape behind them"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"Cafe Embun Senja"</p>
+            </div>
+
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInUp animate__delay-1s"
+            >
+              <div class="polaroid">
+                <img
+                  src="10.jpg"
+                  alt="Couple laughing over coffee in a cozy cafe with warm lighting"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"Gunung Prau"</p>
+            </div>
+
+            <div
+              class="photo-card bg-white p-4 rounded-xl shadow-md animate__animated animate__fadeInRight animate__delay-1s"
+            >
+              <div class="polaroid">
+                <img
+                  src="7.jpg"
+                  alt="Couple lying on blanket stargazing at night with telescope nearby"
+                  class="w-full h-64 object-cover rounded-lg mb-3"
+                />
+              </div>
+              <p class="text-gray-700 italic mt-4">"POM"</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Message Slide -->
+      <section id="message" class="slide">
+        <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20">
+          <div
+            class="bg-pink-50 rounded-2xl p-8 md:p-12 shadow-inner animate__animated animate__fadeIn"
+          >
+            <h2
+              class="text-3xl font-bold text-center mb-8 text-pink-600 dancing-script"
+            >
+              Tias Agustin Praditya
+            </h2>
+
+            <div
+              class="max-w-2xl mx-auto text-center text-gray-700 space-y-6 text-lg"
+            >
+              <p class="animate__animated animate__fadeIn animate__delay-1s">
+                Tias tersayang,
+              </p>
+
+              <p class="animate__animated animate__fadeIn animate__delay-1s">
+                Di hari istimewa ini, aku ingin kau tahu betapa berartinya
+                dirimu bagiku. Setiap momen bersamamu adalah harta yang kusimpan
+                rapat di hatiku.
+              </p>
+
+              <p class="animate__animated animate__fadeIn animate__delay-2s">
+                Aku ingat pertama kali kita bertemu - senyummu langsung memikat
+                hatiku . Dari kencan canggung pertama kita hingga sekarang,
+                setiap kenangan bersamamu sangat berharga.
+              </p>
+
+              <p class="animate__animated animate__fadeIn animate__delay-3s">
+                Kau telah membawa begitu banyak cahaya ke dalam hidupku.
+                Kebaikanmu, tawamu, caramu peduli - itulah hal-hal yang
+                membuatmu begitu istimewa.
+              </p>
+
+              <p
+                class="font-bold text-pink-600 animate__animated animate__fadeIn animate__delay-4s"
+              >
+                Hari ini adalah harimu, sayangku. Semoga hari ini sama indah dan
+                seindah dirimu. Selamat ulang tahun untuk kekasih terindah di
+                dunia!
+              </p>
+
+              <!-- Tambahan: Pembuat -->
+              <p
+                class="mt-8 text-sm text-gray-500 italic animate__animated animate__fadeIn animate__delay-5s"
+              >
+                Dibuat dengan penuh cinta oleh<br />
+                <span class="font-semibold text-pink-600"
+                  >Muhammad Adi Wicaksono</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Slide -->
+      <section id="gallery" class="slide">
+        <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20">
+          <h2
+            class="text-3xl font-bold text-center mb-12 text-pink-600 dancing-script animate__animated animate__fadeInDown"
+          >
+            Adi & Tias
+          </h2>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="animate__animated animate__fadeIn">
+              <img
+                src="2.jpg"
+                alt="First date at a cozy restaurant with candlelight"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-1s">
+              <img
+                src="3.jpg"
+                alt="Celebrating anniversary with balloons and cake"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-2s">
+              <img
+                src="4.jpg"
+                alt="Beach vacation building sandcastles together"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-3s">
+              <img
+                src="5.jpg"
+                alt="Winter getaway cozy by the fireplace"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-4s">
+              <img
+                src="6.jpg"
+                alt="Music festival dancing together"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-1s">
+              <img
+                src="14.jpg"
+                alt="Cooking dinner together in the kitchen"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-2s">
+              <img
+                src="13.jpg"
+                alt="Hiking trip with beautiful mountain view"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+            <div class="animate__animated animate__fadeIn animate__delay-3s">
+              <img
+                src="12.jpg"
+                alt="Lazy Sunday morning in bed together"
+                class="w-full h-48 object-cover rounded-lg shadow hover:shadow-lg transition-all"
+              />
+            </div>
+          </div>
+
+          <div
+            class="mt-12 text-center animate__animated animate__fadeIn animate__delay-4s"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Surprise Slide -->
+      <section id="surprise" class="slide">
+        <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20 text-center">
+          <h2
+            class="text-3xl font-bold mb-12 text-pink-600 dancing-script animate__animated animate__fadeInDown"
+          >
+            Your Special Surprise!
+          </h2>
+
+          <div class="mb-12 animate__animated animate__fadeIn">
+            <img
+              src="https://storage.googleapis.com/assets-impressive-disk-415201/birthday-surprise.png"
+              alt="Sparkling birthday cake with candles and confetti explosion"
+              class="w-full max-w-2xl mx-auto rounded-xl shadow-lg"
+            />
+          </div>
+
+          <div
+            class="max-w-2xl mx-auto text-gray-700 space-y-6 text-lg mb-12 animate__animated animate__fadeIn animate__delay-1s"
+          >
+            <p>
+              Tias, I've prepared something very special for your birthday...
+            </p>
+
+            <p class="font-bold text-pink-600">
+              Click the button below to reveal your surprise!
+            </p>
+          </div>
+
+          <button
+            id="finalSurprise"
+            class="bg-gradient-to-r from-pink-500 to-red-500 text-white font-bold py-4 px-10 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl animate__animated animate__pulse animate__infinite"
+          >
+            Reveal My Surprise!
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Confetti Effect
+      document.addEventListener("DOMContentLoaded", function () {
+        // Start playing birthday song
+        const audio = document.getElementById("birthdaySong");
+        audio.volume = 0.3;
+
+        // Initialize confetti
+        const canvas = document.getElementById("confetti");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confettiPieces = [];
+        const colors = ["#fecdd3", "#f472b6", "#ec4899", "#f43f5e", "#fb7185"];
+
+        // Create 150 confetti pieces
+        for (let i = 0; i < 150; i++) {
+          confettiPieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 4 + 1,
+            d: Math.random() * 7 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            tilt: Math.floor(Math.random() * 10) - 10,
+            tiltAngle: Math.random() * 0.1,
+            tiltAngleIncrement: Math.random() * 0.07,
+          });
+        }
+
+        function drawConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          confettiPieces.forEach((p, i) => {
+            ctx.beginPath();
+            ctx.lineWidth = p.r / 2;
+            ctx.strokeStyle = p.color;
+            ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+            ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+            ctx.stroke();
+
+            p.tiltAngle += p.tiltAngleIncrement;
+            p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+            p.tilt = Math.sin(p.tiltAngle) * 15;
+
+            if (p.y > canvas.height) {
+              if (i % 5 > 0 || i % 2 == 0) {
+                confettiPieces[i] = {
+                  x: Math.random() * canvas.width,
+                  y: -10,
+                  r: p.r,
+                  d: p.d,
+                  color: p.color,
+                  tilt: Math.floor(Math.random() * 10) - 10,
+                  tiltAngle: p.tiltAngle,
+                  tiltAngleIncrement: p.tiltAngleIncrement,
+                };
+              }
+            }
+          });
+
+          requestAnimationFrame(drawConfetti);
+        }
+
+        drawConfetti();
+
+        // Create floating balloons
+        const balloonContainer = document.getElementById("balloonContainer");
+        const balloonColors = [
+          "#fecdd3",
+          "#f472b6",
+          "#ec4899",
+          "#f43f5e",
+          "#fb7185",
+          "#a5b4fc",
+          "#818cf8",
+        ];
+
+        for (let i = 0; i < 12; i++) {
+          const balloon = document.createElement("div");
+          balloon.className = "balloon";
+          balloon.style.left = `${Math.random() * 100}%`;
+          balloon.style.top = `${Math.random() * 100}%`;
+          balloon.style.background =
+            balloonColors[Math.floor(Math.random() * balloonColors.length)];
+          balloon.style.animationDuration = `${Math.random() * 5 + 5}s`;
+          balloon.style.animationDelay = `${Math.random() * 5}s`;
+          balloonContainer.appendChild(balloon);
+        }
+
+        // Heart creation on click
+        const loveButton = document.getElementById("loveButton");
+        const heartContainer = document.getElementById("heartContainer");
+
+        loveButton.addEventListener("click", function (e) {
+          for (let i = 0; i < 10; i++) {
+            createHeart(e);
+          }
+        });
+
+        function createHeart(e) {
+          const heart = document.createElement("div");
+          heart.className = "heart text-red-500 text-2xl";
+          heart.innerHTML = "❤️";
+
+          const x = e.clientX || e.touches[0].clientX;
+          const y = e.clientY || e.touches[0].clientY;
+
+          heart.style.left = `${x}px`;
+          heart.style.top = `${y}px`;
+          heart.style.opacity = "1";
+          heart.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+          heartContainer.appendChild(heart);
+
+          setTimeout(() => {
+            heart.style.opacity = "0";
+            setTimeout(() => heart.remove(), 1000);
+          }, 2000);
+        }
+
+        // Final surprise
+        const finalSurprise = document.getElementById("finalSurprise");
+
+        finalSurprise.addEventListener("click", function () {
+          alert(
+            "I love you Tias Agustin Praditya! You are the most wonderful woman in the world. Happy birthday my love! ❤️"
+          );
+
+          // Create a heart explosion
+          for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+              createHeart({
+                clientX: Math.random() * window.innerWidth,
+                clientY: Math.random() * window.innerHeight,
+              });
+            }, i * 50);
+          }
+        });
+
+        // Slide navigation
+        const slideLinks = document.querySelectorAll(".slide-link");
+        const slides = document.querySelectorAll(".slide");
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        // Show mobile menu
+        mobileMenuButton.addEventListener("click", function () {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // Change slide
+        slideLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = this.getAttribute("data-target");
+
+            // Hide all slides
+            slides.forEach((slide) => {
+              slide.classList.remove("active");
+            });
+
+            // Show target slide
+            document.getElementById(target).classList.add("active");
+
+            // Hide mobile menu if open
+            mobileMenu.classList.add("hidden");
+
+            // Scroll to top of slide
+            window.scrollTo(0, 0);
+          });
+        });
+
+        // View more button
+        const viewMoreBtn = document.getElementById("viewMoreBtn");
+        if (viewMoreBtn) {
+          viewMoreBtn.addEventListener("click", function () {
+            alert(
+              "More memories will be added soon! Check back later for updates."
+            );
+          });
+        }
+      });
+
+      // Make sure music plays on mobile
+      document.addEventListener(
+        "click",
+        function () {
+          const audio = document.getElementById("birthdaySong");
+          if (audio.paused) {
+            audio.play().catch((e) => console.log("Auto-play prevented"));
+          }
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
